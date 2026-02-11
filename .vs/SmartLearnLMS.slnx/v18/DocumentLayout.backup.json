@@ -26,7 +26,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
@@ -39,8 +39,11 @@
               "ViewState": "AgIAABEAAABAyzcGSwswwCIAAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-02T15:00:07.757Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
             },
             {
               "$type": "Document",
@@ -52,8 +55,7 @@
               "RelativeToolTip": "MainMenu.cs",
               "ViewState": "AgIAAB4AAABwzQNplls3wB4AAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-07T22:51:30.457Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-07T22:51:30.457Z"
             },
             {
               "$type": "Document",
@@ -63,7 +65,7 @@
               "RelativeDocumentMoniker": "Courses.cs",
               "ToolTip": "C:\\Users\\divya\\ProjectDMIF\\SmartLearnLMS\\Courses.cs",
               "RelativeToolTip": "Courses.cs",
-              "ViewState": "AgIAABwAAABgA2onTPAzwC4AAAB+AAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC4AAAB+AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-06T20:45:39.231Z",
               "EditorCaption": ""
@@ -78,8 +80,7 @@
               "RelativeToolTip": "Users.cs",
               "ViewState": "AgIAAA0AAAAAAAAAAAAQwBIAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-03T22:46:20.973Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-03T22:46:20.973Z"
             }
           ]
         }

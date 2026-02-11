@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SmartLearnLMS")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+afb83b7834e26e1473b72e28c64a294b7b70c964")]
 [assembly: System.Reflection.AssemblyProductAttribute("SmartLearnLMS")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SmartLearnLMS")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
