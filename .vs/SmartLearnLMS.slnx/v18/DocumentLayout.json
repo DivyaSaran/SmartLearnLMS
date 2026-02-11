@@ -1,0 +1,86 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\divya\\ProjectDMIF\\SmartLearnLMS\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|c:\\users\\divya\\projectdmif\\smartlearnlms\\courses.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|solutionrelative:courses.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|c:\\users\\divya\\projectdmif\\smartlearnlms\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|c:\\users\\divya\\projectdmif\\smartlearnlms\\mainmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|solutionrelative:mainmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|c:\\users\\divya\\projectdmif\\smartlearnlms\\users.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|solutionrelative:users.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\divya\\ProjectDMIF\\SmartLearnLMS\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\divya\\ProjectDMIF\\SmartLearnLMS\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAABEAAABAyzcGSwswwCIAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-02T15:00:07.757Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MainMenu.cs",
+              "DocumentMoniker": "C:\\Users\\divya\\ProjectDMIF\\SmartLearnLMS\\MainMenu.cs",
+              "RelativeDocumentMoniker": "MainMenu.cs",
+              "ToolTip": "C:\\Users\\divya\\ProjectDMIF\\SmartLearnLMS\\MainMenu.cs",
+              "RelativeToolTip": "MainMenu.cs",
+              "ViewState": "AgIAAB4AAABwzQNplls3wB4AAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T22:51:30.457Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Courses.cs",
+              "DocumentMoniker": "C:\\Users\\divya\\ProjectDMIF\\SmartLearnLMS\\Courses.cs",
+              "RelativeDocumentMoniker": "Courses.cs",
+              "ToolTip": "C:\\Users\\divya\\ProjectDMIF\\SmartLearnLMS\\Courses.cs",
+              "RelativeToolTip": "Courses.cs",
+              "ViewState": "AgIAAB0AAAAAG1A7YYIHwC4AAAB+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T20:45:39.231Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Users.cs",
+              "DocumentMoniker": "C:\\Users\\divya\\ProjectDMIF\\SmartLearnLMS\\Users.cs",
+              "RelativeDocumentMoniker": "Users.cs",
+              "ToolTip": "C:\\Users\\divya\\ProjectDMIF\\SmartLearnLMS\\Users.cs",
+              "RelativeToolTip": "Users.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwBIAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T22:46:20.973Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

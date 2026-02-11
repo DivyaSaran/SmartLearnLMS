@@ -1,0 +1,14 @@
+C:\Users\divya\ProjectDMIF\SmartLearnLMS\bin\Debug\net10.0\SmartLearnLMS.exe
+C:\Users\divya\ProjectDMIF\SmartLearnLMS\bin\Debug\net10.0\SmartLearnLMS.deps.json
+C:\Users\divya\ProjectDMIF\SmartLearnLMS\bin\Debug\net10.0\SmartLearnLMS.runtimeconfig.json
+C:\Users\divya\ProjectDMIF\SmartLearnLMS\bin\Debug\net10.0\SmartLearnLMS.dll
+C:\Users\divya\ProjectDMIF\SmartLearnLMS\bin\Debug\net10.0\SmartLearnLMS.pdb
+C:\Users\divya\ProjectDMIF\SmartLearnLMS\obj\Debug\net10.0\SmartLearnLMS.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\divya\ProjectDMIF\SmartLearnLMS\obj\Debug\net10.0\SmartLearnLMS.AssemblyInfoInputs.cache
+C:\Users\divya\ProjectDMIF\SmartLearnLMS\obj\Debug\net10.0\SmartLearnLMS.AssemblyInfo.cs
+C:\Users\divya\ProjectDMIF\SmartLearnLMS\obj\Debug\net10.0\SmartLearnLMS.csproj.CoreCompileInputs.cache
+C:\Users\divya\ProjectDMIF\SmartLearnLMS\obj\Debug\net10.0\SmartLearnLMS.dll
+C:\Users\divya\ProjectDMIF\SmartLearnLMS\obj\Debug\net10.0\refint\SmartLearnLMS.dll
+C:\Users\divya\ProjectDMIF\SmartLearnLMS\obj\Debug\net10.0\SmartLearnLMS.pdb
+C:\Users\divya\ProjectDMIF\SmartLearnLMS\obj\Debug\net10.0\SmartLearnLMS.genruntimeconfig.cache
+C:\Users\divya\ProjectDMIF\SmartLearnLMS\obj\Debug\net10.0\ref\SmartLearnLMS.dll
