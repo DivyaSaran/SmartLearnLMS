@@ -31,7 +31,7 @@ namespace SmartLearnLMS
         public static void userChoice()
         {            
             bool keepRunning = true;
-            bool loginState = true;
+            
             
             while (keepRunning)
             {

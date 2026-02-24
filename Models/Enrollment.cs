@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Text;
+using System.Xml.Linq;
 
 namespace SmartLearnLMS.Models
 {
@@ -17,6 +19,11 @@ namespace SmartLearnLMS.Models
             courseID = courseId;
             dateOfEnrollment = DateTime.Now;
             courseProgress = 0;
+        }
+
+        public override string ToString()
+        {
+            return $"(Username: {username},  Course ID: {courseID}, Date Of Enrollment: {dateOfEnrollment}, Course Progress: {courseProgress})";
         }
 
     }

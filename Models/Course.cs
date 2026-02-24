@@ -8,9 +8,17 @@ namespace SmartLearnLMS.Models
     {
         public int courseId { get; set; }
         public string courseName { get; set; }
+
+        public string courseCategory { get; set; }
         public decimal coursePrice { get; set; }
         public double courseDuration { get; set; }
-        public Course() { }
+        
+        public override string ToString()
+        {
+            return $"\n Course ID :{courseId}, Course Name : {courseName}, Course Category : {courseCategory}," +
+                $"Course Price : {coursePrice}, Course Duration : {courseDuration}";
+        }
+
 
     }
 }

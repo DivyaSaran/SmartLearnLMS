@@ -11,11 +11,11 @@ namespace SmartLearnLMS
     public class MainMenuHelper
     {
         static bool keepRunning = true;
-        static bool loginState = true;
-
         
         public static void login()
         {
+            bool loginState = true;
+
             Console.WriteLine("Login Features Coming Soon!");
             while (loginState)
             {
@@ -52,7 +52,7 @@ namespace SmartLearnLMS
             string email = Console.ReadLine();
             string validEmail = UserService.validateEmailId(email);
 
-            Console.WriteLine("\n Enter your role: \n 1.Student, 2. Instructor,3. Admin. ");
+            Console.WriteLine("\n Enter your role: \n 1.Student, 2. Teacher, 3. Admin. ");
             string urole = Console.ReadLine();
             
             if (urole != null && urole != ".")

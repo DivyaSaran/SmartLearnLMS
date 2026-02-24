@@ -10,7 +10,7 @@ namespace SmartLearnLMS.Services
 {
     public class UserService
     {   
-        static Dictionary<string,Users> usersList = new Dictionary<string, Users>();
+        public static Dictionary<string,Users> usersList = new Dictionary<string, Users>();
 
         public static Users? currentUser { get; set; }
 
@@ -65,8 +65,7 @@ namespace SmartLearnLMS.Services
         {
             bool validpassword = false;
             string password = userpassword;
-            Console.WriteLine("Password validation taking place.");
-
+            
             while (!validpassword)
             {
                 String regexP = "[^a-zA-Z0-9]+";
@@ -99,7 +98,7 @@ namespace SmartLearnLMS.Services
                 else
                 {
                     password = userpassword;
-                    Console.WriteLine("Password valid");
+                    Console.WriteLine("Password created successfully.");
                     validpassword = true;
                 }
             }
@@ -138,29 +137,36 @@ namespace SmartLearnLMS.Services
         public static string returnUserRole(string urole)
         {
             string role = urole;
-            switch (urole.ToUpper())
+            bool validRole = false;
+            while (!validRole)
             {
-                case "1":
-                case "STUDENT":
-                    role = urole;
-                    Console.WriteLine("\n\n==== STUDENT Dashboard ====\n");
-                    break;
+                switch (urole.ToUpper())
+                {
+                    case "1":
+                    case "STUDENT":
+                        role = "STUDENT";
+                        validRole = true;
+                        Console.WriteLine("\n\n STUDENT role assigned.\n");
+                        break;
 
-                case "2":
-                case "TEACHER":
-                    role = urole;
-                    Console.WriteLine("\n\n==== TEACHER Dashboard ====\n");
-                    break;
+                    case "2":
+                    case "TEACHER":
+                        role = "TEACHER";
+                        validRole = true;
+                        Console.WriteLine("\n\n TEACHER role assigned.\n");
+                        break;
 
-                case "3":
-                case "ADMIN":
-                    role = urole;
-                    Console.WriteLine("\n\n==== ADMIN Dashboard ====\n");
-                    break;
+                    case "3":
+                    case "ADMIN":
+                        role = "ADMIN";
+                        validRole = true;
+                        Console.WriteLine("\n\n ADMIN role assigned.\n");
+                        break;
 
-                default:
-                    Console.WriteLine("Please enter a valid input.");
-                    break;
+                    default:
+                        Console.WriteLine("Please enter a valid input.");
+                        break;
+                }
             }
 
             return role;
@@ -183,18 +189,18 @@ namespace SmartLearnLMS.Services
             {
                 if (user.password == password)
                 {
-                    Console.WriteLine("Login successful.");
+                    Console.WriteLine("\n Login successful.");
                     currentUser = user;
                 }
                 else
                 {
-                    Console.WriteLine("Invalid password. Try again.");
+                    Console.WriteLine("\n Invalid password. Try again.");
                     loginStatus = false;
                 }
             }
             else
             {
-                Console.WriteLine("Incorrect Username. Please try again.");
+                Console.WriteLine("\n Incorrect Username. Please try again.");
                 loginStatus = false;
             }
             return loginStatus;
@@ -202,24 +208,16 @@ namespace SmartLearnLMS.Services
 
         public static void onSuccessfulLogin(string username)
         {
-            Console.WriteLine($"Welcome {username}");
+            Console.WriteLine($"\n Welcome {username}");
             if (usersList.TryGetValue(username, out Users? user))
             {
                 if (user.role.ToUpper() == "STUDENT")
                 {
-                    Console.WriteLine("\n Would you like to browse courses to enroll?. Press Yes/NO. \n");
-                    Console.WriteLine("\n All my courses");
-                    CourseService.browseAllCourses();
-                    Console.WriteLine("\n Mark progress");
-                    Console.WriteLine(" \n logout");
+                    new StudentDashboard(username);
                 }
                 else if (user.role.ToUpper() == "TEACHER")
                 {
-                    Console.WriteLine("\n Browse all student details and courses. \n");
-                    
-                    CourseService.browseAllCourses();
-                    Console.WriteLine("\n View Student details and course progress");
-                    Console.WriteLine(" \n logout");
+                    new TeacherDashboard(username);
                 }
                 else if (user.role.ToUpper() == "ADMIN")
                 {

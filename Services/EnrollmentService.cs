@@ -5,31 +5,47 @@ using System.Text;
 
 namespace SmartLearnLMS.Services
 {
-    internal class EnrollmentService
+    public class EnrollmentService
     {
-       
         public static List<Enrollment> enrollmentsList = new List<Enrollment>();  
 
-        public static void enrollUser(string username, int courseID)
+        public static void enrollUser(string username, int courseid)
         {
-            if (enrollmentsList.Any(item => item.username == username && item.courseID == courseID))
+            if (courseid != null && CourseService.coursesList.Any(c => c.courseId == courseid))
             {
-                Console.WriteLine("\n You have already enrolled in this course. \n");
+
+                if (enrollmentsList.Any(item => item.username == username && item.courseID == courseid))
+                {
+                    Console.WriteLine("\n You have already enrolled in this course. \n");
+                }
+                else
+                {
+                    enrollmentsList.Add(new Enrollment(username, courseid));
+                    Console.WriteLine("\n Enrollment Successful. \n");
+                }
             }
             else
             {
-                enrollmentsList.Add(new Enrollment(username, courseID));
-                Console.WriteLine("\n Enrollment Successful. \n");
+                Console.WriteLine("\n No course id found. please enter a valid course id.");
             }
+
         }
 
         public static void checkEnrolledCoursesProgress(string username)
         {
             Console.WriteLine("Enrolled courses and progress are: ");
-            foreach (var enrollment in enrollmentsList)
-            {
-                Console.WriteLine(enrollment);                
+            if (enrollmentsList.Count > 0) {
+                foreach (var enrollment in enrollmentsList)
+                {
+                    Console.WriteLine(enrollment.ToString());
+                }
             }
+            else
+            {
+                Console.WriteLine(" \n No enrollments yet. " +
+                    "Please browse courses and enroll in courses of your interest.");
+            }
+
         }
 
         public static void markCourseProgress(string username)
@@ -40,8 +56,6 @@ namespace SmartLearnLMS.Services
             Enrollment courseEnrollment = null;
             if (entry != null && int.TryParse(entry, out int cId))
             {
-                Console.WriteLine($"\n Entry was {entry} and is there a course id?? - {cId}");
-
                 courseEnrollment = enrollmentsList.FirstOrDefault(en => en.courseID == cId);
                 if(courseEnrollment != null)
                 {
@@ -49,12 +63,13 @@ namespace SmartLearnLMS.Services
                         $"\n Enter the new progress percentage : ");
                     if(decimal.TryParse(Console.ReadLine(), out decimal newProgress))
                     {
+                        courseEnrollment.courseProgress = newProgress;
                         Console.WriteLine("\n Progress Updated successfully.");
                     }
                 }
                 else
                 {
-                    Console.WriteLine("\n You have no courses enrolled with the current id.");
+                    Console.WriteLine($"\n You have no courses enrolled with the current id {cId}.");
                 }
             }
             else if (entry != null)
