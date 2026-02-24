@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SmartLearnLMS.Services;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
@@ -14,7 +15,6 @@ namespace SmartLearnLMS
                 "Register",
                 "Browse courses",
                 "Exit"
-
             };
         public static void displayMainMenu()
         {
@@ -36,79 +36,53 @@ namespace SmartLearnLMS
             while (keepRunning)
             {
                 Console.WriteLine("Enter your choice.\n\n");
-                String userChoice = Console.ReadLine();
+                String? userChoice = Console.ReadLine();
                 if ("BROWSE COURSES".Contains(userChoice.ToUpper()))
                 {
                     userChoice = "BROWSE COURSES";
                 }
-
-                if (userChoice == null || (!(userChoice.ToUpper() == "LOGIN" || userChoice.ToUpper() == "REGISTER" || userChoice.ToUpper() == "BROWSE COURSES" || userChoice.ToUpper() == "EXIT")))
+                switch (userChoice.ToUpper())
                 {
-                    Console.WriteLine("Invalid Choice entered. Please enter a valid choice.");
-                }
-                else
-                {
-                    switch (userChoice.ToUpper())
-                    {                        
-                        case "LOGIN":
-                            
-                            Console.WriteLine("Login Features Coming Soon!");
-                            while (loginState)
-                            {
-                                Console.WriteLine("I am just inside the WHILE LOOP");
-                                Console.WriteLine("Enter your username to login: ");
-                                string usernm = Console.ReadLine();
-                                Console.WriteLine("Enter your password to login: ");
-                                string passwrd = Console.ReadLine();
-                                bool validLogin = Users.validateLogin(usernm, passwrd);
-                                if(validLogin == true)
-                                {
-                                    loginState = false;
-                                }
-                            }
-                            break;
+                    case "1":
+                    case "LOGIN":
+                        MainMenuHelper.login();
+                        Console.WriteLine("Login()");
 
-                        case "REGISTER":
-                            Console.WriteLine("\nRegister Features Coming Soon!\n");
-                            Console.WriteLine("Enter full name: ");
-                            string name = Console.ReadLine();
+                        break;
 
-                            Console.WriteLine("\nEnter username: ");                            
-                            string username = Console.ReadLine();
-                            Users.validateUserName(username);
+                    case "2":
+                    case "REGISTER":
+                        Console.WriteLine("Register()");
+                        MainMenuHelper.register();
+                        break;
 
-                            Console.WriteLine("\nEnter password: ");
-                            string password = Console.ReadLine();
-                            Users.validatePassword(password);
+                    case "3":
+                    case "BROWSE COURSES":
 
-                            Console.WriteLine("\n Enter your role: \n 1.Student, 2. Instructor,3. Admin. ");
-                            string role = Console.ReadLine();
-                            
-                            Console.WriteLine("\n\nRegistration successful.\n\n");
-                                                        
-                            break;
+                        CourseService.browseAllCourses();
+                        Console.WriteLine("\n If you are a guest, you can search for courses that interests you. Please select Y/N");
+                        String? guestSearch = Console.ReadLine();
 
-                        case "BROWSE COURSES":
+                        if (guestSearch != null && (guestSearch.ToUpper() == "Y" || guestSearch.ToUpper() == "YES"))
+                        {
+                            Console.WriteLine("\n Enter the course you wish to search for. \n");
+                            String? wordSearch = Console.ReadLine();
+                            CourseService.searchCourse(wordSearch);
+                        }
+                        break;
 
-                            Courses.browseAllCourses();
-                            break;
-
-
-                        case "EXIT":
-                            Console.WriteLine("\n Thank you for using Smart Learn. \n");
-                            keepRunning = false;
-                            break;
-
-
-                    }
+                    case "4":
+                    case "EXIT":
+                        Console.WriteLine("\n Thank you for using Smart Learn. \n");
+                        keepRunning = false;
+                        break;
+                    default:
+                        Console.WriteLine("Please enter a valid input.");
+                        break;
 
                 }
 
-
-                
-                    
-                }
-                
+            }                
             
         }
     }
