@@ -1,38 +1,30 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\divya\\ProjectDMIF\\Month1\\SmartLearnLMS\\SmartLearnLMS\\",
+  "WorkspaceRootPath": "C:\\Users\\divya\\ProjectDMIF\\Month3 with DB\\SmartLearnLMSwithDB\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|c:\\users\\divya\\projectdmif\\month1\\smartlearnlms\\smartlearnlms\\models\\enrollment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|solutionrelative:models\\enrollment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|c:\\users\\divya\\projectdmif\\month3 with db\\smartlearnlmswithdb\\mainmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|solutionrelative:mainmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|c:\\users\\divya\\projectdmif\\month1\\smartlearnlms\\smartlearnlms\\models\\users.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|solutionrelative:models\\users.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|c:\\users\\divya\\projectdmif\\month1\\smartlearnlms\\smartlearnlms\\models\\course.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|solutionrelative:models\\course.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|c:\\users\\divya\\projectdmif\\month1\\smartlearnlms\\smartlearnlms\\services\\enrollmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|solutionrelative:services\\enrollmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|c:\\users\\divya\\projectdmif\\month1\\smartlearnlms\\smartlearnlms\\services\\studentdashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|solutionrelative:services\\studentdashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|c:\\users\\divya\\projectdmif\\month1\\smartlearnlms\\smartlearnlms\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|solutionrelative:services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|c:\\users\\divya\\projectdmif\\month1\\smartlearnlms\\smartlearnlms\\services\\courseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|c:\\users\\divya\\projectdmif\\month3 with db\\smartlearnlmswithdb\\services\\courseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|solutionrelative:services\\courseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|c:\\users\\divya\\projectdmif\\month1\\smartlearnlms\\smartlearnlms\\services\\teacherdashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|solutionrelative:services\\teacherdashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|c:\\users\\divya\\projectdmif\\month3 with db\\smartlearnlmswithdb\\models\\enrollment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|solutionrelative:models\\enrollment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|c:\\users\\divya\\projectdmif\\month3 with db\\smartlearnlmswithdb\\services\\enrollmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|solutionrelative:services\\enrollmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|c:\\users\\divya\\projectdmif\\month3 with db\\smartlearnlmswithdb\\models\\onlinecourse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|solutionrelative:models\\onlinecourse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|c:\\users\\divya\\projectdmif\\month3 with db\\smartlearnlmswithdb\\models\\course.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30A5AE79-FCFB-BF23-B8D1-5A85AFF3F153}|SmartLearnLMS.csproj|solutionrelative:models\\course.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -42,114 +34,92 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 3,
           "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 1,
               "Title": "CourseService.cs",
-              "DocumentMoniker": "C:\\Users\\divya\\ProjectDMIF\\Month1\\SmartLearnLMS\\SmartLearnLMS\\Services\\CourseService.cs",
+              "DocumentMoniker": "C:\\Users\\divya\\ProjectDMIF\\Month3 with DB\\SmartLearnLMSwithDB\\Services\\CourseService.cs",
               "RelativeDocumentMoniker": "Services\\CourseService.cs",
-              "ToolTip": "C:\\Users\\divya\\ProjectDMIF\\Month1\\SmartLearnLMS\\SmartLearnLMS\\Services\\CourseService.cs",
+              "ToolTip": "C:\\Users\\divya\\ProjectDMIF\\Month3 with DB\\SmartLearnLMSwithDB\\Services\\CourseService.cs",
               "RelativeToolTip": "Services\\CourseService.cs",
-              "ViewState": "AgIAABgAAABgay3C1S0mwCAAAAAnAAAAAAAAAA==",
+              "ViewState": "AgIAAHMAAAAAAAAAAAAAwHoAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-22T20:27:19.68Z",
+              "WhenOpened": "2026-06-18T19:44:05.768Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Enrollment.cs",
-              "DocumentMoniker": "C:\\Users\\divya\\ProjectDMIF\\Month1\\SmartLearnLMS\\SmartLearnLMS\\Models\\Enrollment.cs",
-              "RelativeDocumentMoniker": "Models\\Enrollment.cs",
-              "ToolTip": "C:\\Users\\divya\\ProjectDMIF\\Month1\\SmartLearnLMS\\SmartLearnLMS\\Models\\Enrollment.cs",
-              "RelativeToolTip": "Models\\Enrollment.cs",
-              "ViewState": "AgIAABEAAAAAyBjDrRjtvxcAAAAIAAAAAAAAAA==",
+              "Title": "MainMenu.cs",
+              "DocumentMoniker": "C:\\Users\\divya\\ProjectDMIF\\Month3 with DB\\SmartLearnLMSwithDB\\MainMenu.cs",
+              "RelativeDocumentMoniker": "MainMenu.cs",
+              "ToolTip": "C:\\Users\\divya\\ProjectDMIF\\Month3 with DB\\SmartLearnLMSwithDB\\MainMenu.cs",
+              "RelativeToolTip": "MainMenu.cs",
+              "ViewState": "AgIAADoAAAAAAAAAAAAAAEcAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-22T17:57:16.893Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "UserService.cs",
-              "DocumentMoniker": "C:\\Users\\divya\\ProjectDMIF\\Month1\\SmartLearnLMS\\SmartLearnLMS\\Services\\UserService.cs",
-              "RelativeDocumentMoniker": "Services\\UserService.cs",
-              "ToolTip": "C:\\Users\\divya\\ProjectDMIF\\Month1\\SmartLearnLMS\\SmartLearnLMS\\Services\\UserService.cs",
-              "RelativeToolTip": "Services\\UserService.cs",
-              "ViewState": "AgIAAD4AAABASelxRtohwEMAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-19T19:59:58.817Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Users.cs",
-              "DocumentMoniker": "C:\\Users\\divya\\ProjectDMIF\\Month1\\SmartLearnLMS\\SmartLearnLMS\\Models\\Users.cs",
-              "RelativeDocumentMoniker": "Models\\Users.cs",
-              "ToolTip": "C:\\Users\\divya\\ProjectDMIF\\Month1\\SmartLearnLMS\\SmartLearnLMS\\Models\\Users.cs",
-              "RelativeToolTip": "Models\\Users.cs",
-              "ViewState": "AgIAABcAAABAxpge2FolwCAAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-03T22:46:20.973Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "StudentDashboard.cs",
-              "DocumentMoniker": "C:\\Users\\divya\\ProjectDMIF\\Month1\\SmartLearnLMS\\SmartLearnLMS\\Services\\StudentDashboard.cs",
-              "RelativeDocumentMoniker": "Services\\StudentDashboard.cs",
-              "ToolTip": "C:\\Users\\divya\\ProjectDMIF\\Month1\\SmartLearnLMS\\SmartLearnLMS\\Services\\StudentDashboard.cs",
-              "RelativeToolTip": "Services\\StudentDashboard.cs",
-              "ViewState": "AgIAABcAAADANWfpQYopwCMAAABAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-24T16:24:32.494Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "TeacherDashboard.cs",
-              "DocumentMoniker": "C:\\Users\\divya\\ProjectDMIF\\Month1\\SmartLearnLMS\\SmartLearnLMS\\Services\\TeacherDashboard.cs",
-              "RelativeDocumentMoniker": "Services\\TeacherDashboard.cs",
-              "ToolTip": "C:\\Users\\divya\\ProjectDMIF\\Month1\\SmartLearnLMS\\SmartLearnLMS\\Services\\TeacherDashboard.cs",
-              "RelativeToolTip": "Services\\TeacherDashboard.cs",
-              "ViewState": "AgIAABUAAADApRRptM0rwBwAAAA9AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-24T20:47:27.117Z",
+              "WhenOpened": "2026-06-18T19:43:15.429Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
               "Title": "EnrollmentService.cs",
-              "DocumentMoniker": "C:\\Users\\divya\\ProjectDMIF\\Month1\\SmartLearnLMS\\SmartLearnLMS\\Services\\EnrollmentService.cs",
+              "DocumentMoniker": "C:\\Users\\divya\\ProjectDMIF\\Month3 with DB\\SmartLearnLMSwithDB\\Services\\EnrollmentService.cs",
               "RelativeDocumentMoniker": "Services\\EnrollmentService.cs",
-              "ToolTip": "C:\\Users\\divya\\ProjectDMIF\\Month1\\SmartLearnLMS\\SmartLearnLMS\\Services\\EnrollmentService.cs*",
-              "RelativeToolTip": "Services\\EnrollmentService.cs*",
-              "ViewState": "AgIAACAAAADA+d5mlHYiwCcAAAA7AAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\divya\\ProjectDMIF\\Month3 with DB\\SmartLearnLMSwithDB\\Services\\EnrollmentService.cs",
+              "RelativeToolTip": "Services\\EnrollmentService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-22T20:37:14.76Z",
+              "WhenOpened": "2026-06-18T19:26:53.388Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "Course.cs",
-              "DocumentMoniker": "C:\\Users\\divya\\ProjectDMIF\\Month1\\SmartLearnLMS\\SmartLearnLMS\\Models\\Course.cs",
-              "RelativeDocumentMoniker": "Models\\Course.cs",
-              "ToolTip": "C:\\Users\\divya\\ProjectDMIF\\Month1\\SmartLearnLMS\\SmartLearnLMS\\Models\\Course.cs*",
-              "RelativeToolTip": "Models\\Course.cs*",
-              "ViewState": "AgIAAAsAAABQOWcWmxs9wBEAAABSAAAAAAAAAA==",
+              "Title": "Enrollment.cs",
+              "DocumentMoniker": "C:\\Users\\divya\\ProjectDMIF\\Month3 with DB\\SmartLearnLMSwithDB\\Models\\Enrollment.cs",
+              "RelativeDocumentMoniker": "Models\\Enrollment.cs",
+              "ToolTip": "C:\\Users\\divya\\ProjectDMIF\\Month3 with DB\\SmartLearnLMSwithDB\\Models\\Enrollment.cs",
+              "RelativeToolTip": "Models\\Enrollment.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAALAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-23T15:12:53.536Z",
+              "WhenOpened": "2026-06-18T19:26:26.777Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "OnlineCourse.cs",
+              "DocumentMoniker": "C:\\Users\\divya\\ProjectDMIF\\Month3 with DB\\SmartLearnLMSwithDB\\Models\\OnlineCourse.cs",
+              "RelativeDocumentMoniker": "Models\\OnlineCourse.cs",
+              "ToolTip": "C:\\Users\\divya\\ProjectDMIF\\Month3 with DB\\SmartLearnLMSwithDB\\Models\\OnlineCourse.cs",
+              "RelativeToolTip": "Models\\OnlineCourse.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAiwDsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-18T19:26:08.112Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Course.cs",
+              "DocumentMoniker": "C:\\Users\\divya\\ProjectDMIF\\Month3 with DB\\SmartLearnLMSwithDB\\Models\\Course.cs",
+              "RelativeDocumentMoniker": "Models\\Course.cs",
+              "ToolTip": "C:\\Users\\divya\\ProjectDMIF\\Month3 with DB\\SmartLearnLMSwithDB\\Models\\Course.cs",
+              "RelativeToolTip": "Models\\Course.cs",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAqwHMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-16T08:23:54.37Z",
               "EditorCaption": ""
             }
           ]

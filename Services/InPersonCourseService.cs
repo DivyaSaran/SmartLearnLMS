@@ -4,7 +4,7 @@ using System.Text;
 
 namespace SmartLearnLMS.Services
 {
-    public class AdminDashboard
+    public class InPersonCourseService
     {
     }
 }

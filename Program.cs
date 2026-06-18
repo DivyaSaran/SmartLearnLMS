@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using System.Transactions;
 using System.Runtime.InteropServices.Marshalling;
+using SmartLearnLMS.Data;
 
 
 
@@ -17,14 +18,18 @@ namespace SmartLearnLMS
     class SmartLearn
     {
 
+        private string connectStringADO = @"Server=localhost\SQLEXPRESS; 
+                                       Database=SmartLearnADO; Trusted_Connection=True;";
         public static void Main(string[] args)
         {
-            
-            
-            List<(string,string,string,string,string)> userdetails = new();            
 
             MainMenu.displayMainMenu();
             MainMenu.userChoice();
+
+
+            var smartLearnAdo = new SmartLmsAdoNet();
+            smartLearnAdo.getStudentsFromDB();
+            smartLearnAdo.addStudenttoAdoDatabase("Mikhael","Mikhael@gmail.com","Mikhael_9","Student");
 
         }
     }

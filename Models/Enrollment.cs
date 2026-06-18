@@ -1,29 +1,54 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Text;
-using System.Xml.Linq;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace SmartLearnLMS.Models
 {
     public class Enrollment
     {
-        public string username {  get; set; }
-        public int courseID {  get; set; }
-        public DateTime dateOfEnrollment { get; set; }
-        public decimal courseProgress { get; set; }
+        [Key]
+        public int EnrollmentId { get; set; }
+        public string? Username { get; set; }
+        public int StudentId { get; set; }
+        public int CourseId { get; set; }
+        public DateTime EnrolledDate { get; set; }
+        public int ProgressPercent { get; set; }
+        public string Status { get; set; } = "Active"; 
 
-        public Enrollment(string usrname, int courseId) 
+        // new: store when a course was completed
+        public DateTime? CompletionDate { get; set; }
+
+        // Navigation properties
+        public Student? Student { get; set; } 
+        public Course? Course { get; set; } 
+
+        /* ????? Can we give User instead of Student in teh Navigation properties???????? */
+        // Parameterless constructor required by EF at design time
+        public Enrollment()
         {
-            username = usrname;
-            courseID = courseId;
-            dateOfEnrollment = DateTime.Now;
-            courseProgress = 0;
+            EnrolledDate = DateTime.Now;
+            ProgressPercent = 0;
+            Status = "Active";
+        }
+
+        public Enrollment(int studentId, int courseId) : this() 
+        {
+            this.StudentId = studentId;
+            this.CourseId = courseId;
+            
+        }
+
+        // overload used by EnrollmentService where username is passed
+        public Enrollment(string? username, int courseId) : this()
+        {
+            this.Username = username;
+            this.CourseId = courseId;
+           
         }
 
         public override string ToString()
         {
-            return $"(Username: {username},  Course ID: {courseID}, Date Of Enrollment: {dateOfEnrollment}, Course Progress: {courseProgress})";
+            return $"(  User: {Username}, Course ID: {CourseId}, Date Of Enrollment: {EnrolledDate}, Course Progress: {ProgressPercent})";
         }
 
     }

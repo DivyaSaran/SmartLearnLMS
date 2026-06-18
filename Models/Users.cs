@@ -1,36 +1,44 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Xml.Linq;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace SmartLearnLMS.Models
 {
-    public class Users
+    public abstract class Users
     {
-        
+        [Key]
+        public int Id { get; set; }
+
         public string name { get; set; }
-         public string username { get; set; }
-         public string password { get; set; }
+        public string username { get; set; }
+        public string password { get; set; }
+        public string email { get; set; }
+        public string userType { get; set; }
+        public bool isActive { get; set; }
 
-         public string email { get; set; }
-         public string role { get; set; }
+        [Column("CreatedDate")]
+        public DateTime dateRegistered { get; set; }
 
-        public Users(string Name, string Username, string Password, string Email, string Role)
+        public DateTime lastLoginDate { get; set; }
+
+        // Parameterless constructor is required by EF else through error during migration
+        protected Users()
+        {
+            isActive = true;
+            dateRegistered = DateTime.Now;
+        }
+
+        protected Users(string Name, string Username, string Password, string Email, string UserType)
+            : this()
         {
             name = Name;
             username = Username;
             password = Password;
             email = Email;
-            role = Role;
-
+            userType = UserType;
         }
 
-        public override string ToString()
-        {
-            return $"(Name: {name}, Username: {username}, Password: {password}, Email: {email}, Role: {role})";
-        }
-
+        public abstract void displayDashboard();
+        
     }
 }

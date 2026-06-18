@@ -35,31 +35,31 @@ namespace SmartLearnLMS
             
             while (keepRunning)
             {
-                Console.WriteLine("Enter your choice.\n\n");
+                Console.WriteLine("Enter your choice from the main Menu. '1' for Login, '2' for Register," +
+                    "'3' for Browsing Courses, '4' to Exit. \n\n");
                 String? userChoice = Console.ReadLine();
-                if ("BROWSE COURSES".Contains(userChoice.ToUpper()))
+                var normalized = (userChoice ?? string.Empty).Trim().ToUpper();
+
+                if ("BROWSE COURSES".Contains(normalized))
                 {
-                    userChoice = "BROWSE COURSES";
+                    normalized = "BROWSE COURSES";
                 }
-                switch (userChoice.ToUpper())
+
+                switch (normalized)
                 {
                     case "1":
                     case "LOGIN":
-                        MainMenuHelper.login();
-                        Console.WriteLine("Login()");
-
+                        // call the login flow (was printing "Login()" before)
+                        UserHelper.login();
                         break;
 
                     case "2":
                     case "REGISTER":
-                        Console.WriteLine("Register()");
-                        MainMenuHelper.register();
+                        UserHelper.register();
                         break;
 
                     case "3":
                     case "BROWSE COURSES":
-
-                        CourseService.browseAllCourses();
                         Console.WriteLine("\n If you are a guest, you can search for courses that interests you. Please select Y/N");
                         String? guestSearch = Console.ReadLine();
 
@@ -67,7 +67,7 @@ namespace SmartLearnLMS
                         {
                             Console.WriteLine("\n Enter the course you wish to search for. \n");
                             String? wordSearch = Console.ReadLine();
-                            CourseService.searchCourse(wordSearch);
+                            CourseService.SearchCourses(wordSearch);
                         }
                         break;
 
