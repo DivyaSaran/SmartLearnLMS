@@ -103,6 +103,71 @@ namespace SmartLearnLMS
             }
         }
 
+        public static void getUserStats()
+        {
+            using (var db = new SmartLmsDbContext())
+            {
+                // 1. Force materialization into memory first (.ToList()) 
+                // This stops EF Core translation errors completely for the grouping below!
+                var users = db.Users.ToList();
+
+                // Fallback to memory list if DB is completely empty
+                if (!users.Any() && usersList.Any())
+                {
+                    users = usersList.Values.ToList();
+                }
+
+                if (!users.Any())
+                {
+                    Console.WriteLine("No user data available to analyze.");
+                    return;
+                }
+
+                Console.WriteLine("\n========== SYSTEM USER STATISTICS ==========");
+
+                // 2. Perform GroupBy safely on the in-memory collection
+                var roleCounts = users.GroupBy(u => u.userType)
+                                      .Select(group => new { Role = group.Key ?? "Unknown", Count = group.Count() });
+
+                Console.WriteLine("\n--- User Distribution ---");
+                foreach (var item in roleCounts)
+                {
+                    Console.WriteLine($"{item.Role}: {item.Count} users");
+                }
+
+                // 3. Activity Status
+                int activeCount = users.Count(u => u.isActive);
+                double activePercentage = users.Count > 0 ? (double)activeCount / users.Count * 100 : 0;
+                Console.WriteLine($"\nActive Users: {activeCount} ({activePercentage:F1}%)");
+
+                // 4. Newest Registrations
+                var recentUsers = users.OrderByDescending(u => u.dateRegistered).Take(3);
+                Console.WriteLine("\n--- Recently Joined ---");
+                foreach (var u in recentUsers)
+                {
+                    Console.WriteLine($"- {u.username} ({u.userType}) joined on {u.dateRegistered:d}");
+                }
+
+                // 5. Enrollment Stats (Keep as separate direct db query optimized for Top execution)
+                var topLearner = db.Enrollment
+                                   .GroupBy(e => e.StudentId)
+                                   .Select(g => new { StudentId = g.Key, Count = g.Count() })
+                                   .OrderByDescending(x => x.Count)
+                                   .FirstOrDefault();
+
+                if (topLearner != null)
+                {
+                    var topUser = db.Users.OfType<Student>().FirstOrDefault(s => s.Id == topLearner.StudentId);
+                    if (topUser != null)
+                    {
+                        Console.WriteLine($"\nTop Learner: {topUser.username} (Enrolled in {topLearner.Count} courses)");
+                    }
+                }
+
+                Console.WriteLine("============================================\n");
+            }
+        }
+
         public static void logout()
         {
             currentUser = null;

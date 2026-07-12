@@ -8,48 +8,36 @@ namespace SmartLearnLMS
 {
     static class MainMenu
     {
+        static List<string> choices = new() { "Login", "Register", "Browse Courses", "Exit" };
 
-        static List<String> choice = new()
-            {
-                "Login",
-                "Register",
-                "Browse courses",
-                "Exit"
-            };
         public static void displayMainMenu()
         {
-            Console.WriteLine("Hello, Welcome to Smart Learn LMS !");
-            Console.WriteLine("\n\nIf you are already a member, please login into your account.");
+            ConsoleUiHelper.DrawHeader("Smart Learn LMS");
+            Console.WriteLine("Hello, Welcome to Smart Learn LMS!");
+            Console.WriteLine("If you are already a member, please login into your account.");
             Console.WriteLine("If you have not signed up yet, please register yourself with us.\n");
-            Console.WriteLine("\n=== Main Menu ===\n");
-            for (int i=0; i<choice.Count; i++)
+
+            for (int i = 0; i < choices.Count; i++)
             {
-                Console.WriteLine(i+1 + "." + choice[i]);
-            }                        
+                Console.WriteLine($"{i + 1}. {choices[i]}");
+            }
         }
 
         public static void userChoice()
-        {            
+        {
             bool keepRunning = true;
-            
-            
+
             while (keepRunning)
             {
-                Console.WriteLine("Enter your choice from the main Menu. '1' for Login, '2' for Register," +
-                    "'3' for Browsing Courses, '4' to Exit. \n\n");
-                String? userChoice = Console.ReadLine();
+                displayMainMenu();
+                Console.Write("\nEnter choice option line number: ");
+                string? userChoice = Console.ReadLine();
                 var normalized = (userChoice ?? string.Empty).Trim().ToUpper();
-
-                if ("BROWSE COURSES".Contains(normalized))
-                {
-                    normalized = "BROWSE COURSES";
-                }
 
                 switch (normalized)
                 {
                     case "1":
                     case "LOGIN":
-                        // call the login flow (was printing "Login()" before)
                         UserHelper.login();
                         break;
 
@@ -60,30 +48,27 @@ namespace SmartLearnLMS
 
                     case "3":
                     case "BROWSE COURSES":
-                        Console.WriteLine("\n If you are a guest, you can search for courses that interests you. Please select Y/N");
-                        String? guestSearch = Console.ReadLine();
-
-                        if (guestSearch != null && (guestSearch.ToUpper() == "Y" || guestSearch.ToUpper() == "YES"))
-                        {
-                            Console.WriteLine("\n Enter the course you wish to search for. \n");
-                            String? wordSearch = Console.ReadLine();
-                            CourseService.SearchCourses(wordSearch);
-                        }
+                        ConsoleUiHelper.DrawHeader("Guest Course Directory Lookup");
+                        Console.Write("Enter a keyword to search available catalogs: ");
+                        string? wordSearch = Console.ReadLine();
+                        CourseService.SearchCourses(wordSearch ?? "");
+                        Console.WriteLine("\nPress any key to return to primary entry screen...");
+                        Console.ReadKey();
                         break;
 
                     case "4":
                     case "EXIT":
-                        Console.WriteLine("\n Thank you for using Smart Learn. \n");
+                        Console.Clear();
+                        Console.WriteLine("\nThank you for using Smart Learn LMS. Goodbye!");
                         keepRunning = false;
                         break;
+
                     default:
-                        Console.WriteLine("Please enter a valid input.");
+                        Console.WriteLine("Invalid entry point reference choice.");
+                        System.Threading.Thread.Sleep(1000);
                         break;
-
                 }
-
-            }                
-            
+            }
         }
     }
 }

@@ -269,7 +269,7 @@ namespace SmartLearnLMS.Migrations
                     b.UseTphMappingStrategy();
                 });
 
-            modelBuilder.Entity("SmartLearnLMS.Models.HybridCourse", b =>
+            modelBuilder.Entity("HybridCourse", b =>
                 {
                     b.HasBaseType("SmartLearnLMS.Models.Course");
 
@@ -317,6 +317,16 @@ namespace SmartLearnLMS.Migrations
                 {
                     b.HasBaseType("SmartLearnLMS.Models.Users");
 
+                    b.Property<string>("AdminLevel")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("CanManageCourses")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("CanManageUsers")
+                        .HasColumnType("bit");
+
                     b.HasDiscriminator().HasValue("ADMIN");
                 });
 
@@ -324,7 +334,7 @@ namespace SmartLearnLMS.Migrations
                 {
                     b.HasBaseType("SmartLearnLMS.Models.Users");
 
-                    b.Property<string>("department")
+                    b.Property<string>("Department")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 

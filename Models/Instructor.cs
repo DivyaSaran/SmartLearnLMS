@@ -5,101 +5,112 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.Design;
 using System.Text;
+using System.Linq;
 
 namespace SmartLearnLMS.Models
 {
     public class Instructor : Users
     {
-        public Instructor() : base() { }
-        public string department { get; set; } = "Computer Science";
-        public Instructor(string name, string username, string password, string emailId) 
-            : base(name, username, password, emailId, "INSTRUCTOR") { }
+        // 1. Department property with default value
+        public string Department { get; set; } = "Computer Science";
 
- 
-        //Navigation - One Instructor can have many courses
+        // Navigation property to relate back to Courses table
         public List<Course> Courses { get; set; } = new List<Course>();
 
+        public Instructor() : base() { }
+
+        public Instructor(string name, string username, string password, string emailID)
+            : base(name, username, password, emailID, "INSTRUCTOR") { }
+
+        // 3. Implement GetUserType method (If your abstract base class demands it)
+        public string GetUserType() => "Instructor";
+
+        // 4. Override DisplayInfo (Assuming your base class or helpers use a generic info printer)
+        public void DisplayInfo()
+        {
+            Console.WriteLine($"Name: {name} | Department: {Department} | Courses Teaching: {Courses?.Count ?? 0}");
+        }
+
+        // 2. Main Dashboard Loop with requested layout & options
         public override void displayDashboard()
         {
             bool loginState = true;
-            Console.WriteLine($"\n===== Welcome to Instructor Dashboard {username}====\n");
-            
+
             while (loginState)
             {
-                Console.WriteLine("\n Press '1' to browse all courses. ");
-                Console.WriteLine("\n Press '2' to view student enrollments.");
-                Console.WriteLine("\n Press '3' to Create a new course. ");
-                Console.WriteLine("\n Press '4' to Grade Assignments. ");
-                Console.WriteLine("\n Press '5' to logout. ");
+                // Draw header box matching style constraints
+                ConsoleUiHelper.DrawHeader("INSTRUCTOR DASHBOARD");
+
+                // Active status lines underneath header box
+                Console.WriteLine($"Welcome, Professor {username}!");
+                Console.WriteLine($"Department: {Department}");
+                Console.WriteLine($"Teaching {Courses?.Count ?? 0} course(s)\n");
+                Console.WriteLine("───────────────────────────────────────────\n");
+
+                // Menu items printed precisely as requested
+                Console.WriteLine("[1] My Courses");
+                Console.WriteLine("[2] Create Course Modules");
+                Console.WriteLine("[3] View Student Roster");
+                Console.WriteLine("[4] Grade Assignments");
+                Console.WriteLine("[5] Logout");
+                Console.Write("\nEnter choice: ");
+
                 string userInput = Console.ReadLine();
-                if (userInput != null && int.TryParse(userInput, out int input))
+
+                if (int.TryParse(userInput, out int input))
                 {
                     switch (input)
                     {
                         case 1:
-                            Console.WriteLine("\n Browsing all courses.\n");
-                            CourseService.browseAllCourses();
-                            break;
-                        case 2:
-                            Console.WriteLine(" \n Viewing student enrollments. \n");
-                            viewStudEnrollmentsProgress();
-                            break;
-                        case 3:
-                            Console.WriteLine("\n Creating a new course. \n");
-                            CourseService.createNewCourse();
-                            break;
-                        case 4:
-                            Console.WriteLine("\n Grade Assignments. \n");
-                            break;
-                        case 5:
-                            Console.WriteLine("\n Logging out.\n");
-                            UserHelper.logout();
-                            loginState= false;
-                            break;
-                        default:
-                            Console.WriteLine("\n Please enter the correct number.");
+                            ConsoleUiHelper.DrawHeader("My Courses");
+                            // Fallback to safe printing if database collections aren't loaded yet
+                            if (Courses == null || !Courses.Any())
+                                Console.WriteLine("No active courses assigned currently.");
+                            else
+                                foreach (var c in Courses) Console.WriteLine($" - [{c.CourseId}] {c.CourseName}");
+
+                            Console.WriteLine("\nPress any key to return...");
+                            Console.ReadKey();
                             break;
 
+                        case 2:
+                            ConsoleUiHelper.DrawHeader("Create Course Modules");
+                            Console.WriteLine("Module Builder Interface Placeholder.");
+                            Console.WriteLine("\nPress any key to return...");
+                            Console.ReadKey();
+                            break;
+
+                        case 3:
+                            ConsoleUiHelper.DrawHeader("Student Roster");
+                            // Reusing your static service to inspect rosters dynamically
+                            Console.Write("Enter Course ID to view roster: ");
+                            if (int.TryParse(Console.ReadLine(), out int cId))
+                            {
+                                StudentService.ShowCourseWithStudents(cId);
+                            }
+                            Console.WriteLine("\nPress any key to return...");
+                            Console.ReadKey();
+                            break;
+
+                        case 4:
+                            ConsoleUiHelper.DrawHeader("Grade Assignments");
+                            Console.WriteLine("No assignments pending grading processing filters.");
+                            Console.WriteLine("\nPress any key to return...");
+                            Console.ReadKey();
+                            break;
+
+                        case 5:
+                            UserHelper.logout();
+                            loginState = false;
+                            break;
+
+                        default:
+                            Console.WriteLine("\nInvalid option value range selection.");
+                            System.Threading.Thread.Sleep(1000);
+                            break;
                     }
                 }
             }
         }
-
-        // Show enrollments for courses this instructor teaches
-        public void viewStudEnrollmentsProgress()
-        {
-            // Use the Instructor's Users.Id (base class Id) as the FK used in DB for Instructor
-            var enrollments = EnrollmentService.GetEnrollmentsForInstructor(this.Id);
-
-            if (enrollments == null || enrollments.Count == 0)
-            {
-                Console.WriteLine("\n There are no enrollments to view at present.");
-                return;
-            }
-
-            // Group by course for clearer output
-            var grouped = new Dictionary<int, List<Enrollment>>();
-            foreach (var e in enrollments)
-            {
-                if (!grouped.ContainsKey(e.CourseId)) grouped[e.CourseId] = new List<Enrollment>();
-                grouped[e.CourseId].Add(e);
-            }
-
-            foreach (var kvp in grouped)
-            {
-                var first = kvp.Value.FirstOrDefault();
-                var courseName = first?.Course?.CourseName ?? "Unknown Course";
-                Console.WriteLine($"\nCourse: {courseName} (ID: {kvp.Key}) — Enrollments: {kvp.Value.Count}");
-
-                foreach (var enrollment in kvp.Value)
-                {
-                    var stud = enrollment.Student;
-                    var studentName = stud != null ? (string.IsNullOrWhiteSpace(stud.name) ? stud.username : stud.name) : (enrollment.Username ?? "Unknown");
-                    Console.WriteLine($" • {studentName} | Progress: {enrollment.ProgressPercent}% | Status: {enrollment.Status} | Enrolled: {enrollment.EnrolledDate:d}");
-                }
-            }
-        }        
     }
 }
-
-

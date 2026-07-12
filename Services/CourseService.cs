@@ -296,5 +296,164 @@ namespace SmartLearnLMS.Services
 
             return courseList;
         }
+
+        public static void ManageAndEditCoursesInteractive()
+        {
+            while (true)
+            {
+                ConsoleUiHelper.DrawHeader("Manage & Edit Courses");
+                browseAllCourses();
+
+                Console.Write("\nEnter Course ID to edit (or 'B' to go back): ");
+                string input = Console.ReadLine() ?? "";
+
+                if (input.Equals("B", StringComparison.OrdinalIgnoreCase)) break;
+
+                if (!int.TryParse(input, out int courseId))
+                {
+                    Console.WriteLine("Invalid ID. Press any key to try again...");
+                    Console.ReadKey();
+                    continue;
+                }
+
+                // Fetch course with existing modules populated
+                using var db = new SmartLmsDbContext();
+                var course = db.Course
+                               .Include(c => c.Modules)
+                               .ThenInclude(m => m.Lessons)
+                               .FirstOrDefault(c => c.CourseId == courseId);
+
+                if (course == null)
+                {
+                    Console.WriteLine("Course not found. Press any key to try again...");
+                    Console.ReadKey();
+                    continue;
+                }
+
+                EditSingleCourseMenu(course);
+            }
+        }
+
+        private static void EditSingleCourseMenu(Course course)
+        {
+            bool editing = true;
+            while (editing)
+            {
+                ConsoleUiHelper.DrawHeader($"Editing: {course.CourseName}");
+
+                // Display current structure
+                Console.WriteLine("--- Current Modules & Lessons ---");
+                if (!course.Modules.Any())
+                {
+                    Console.WriteLine(" No modules created yet.");
+                }
+                else
+                {
+                    foreach (var mod in course.Modules.OrderBy(m => m.OrderIndex))
+                    {
+                        Console.WriteLine($"[Mod ID: {mod.ModuleID}] {mod.Title} ({mod.DurationHours}h)");
+                        foreach (var les in mod.Lessons.OrderBy(l => l.OrderIndex))
+                        {
+                            Console.WriteLine($"   * [Lesson ID: {les.LessonId}] {les.Title} ({les.DurationHours}h)");
+                        }
+                    }
+                }
+                Console.WriteLine("───────────────────────────────────────────\n");
+
+                Console.WriteLine("[1] Add New Course Module");
+                Console.WriteLine("[2] Add New Lesson to a Module");
+                Console.WriteLine("[3] Back to Course List");
+                Console.Write("\nSelect action: ");
+
+                string choice = Console.ReadLine() ?? "";
+                using var db = new SmartLmsDbContext();
+
+                switch (choice)
+                {
+                    case "1":
+                        ConsoleUiHelper.DrawHeader($"Add Module to {course.CourseName}");
+                        Console.Write("Enter Module Title: ");
+                        string modTitle = Console.ReadLine() ?? "Untitled Module";
+                        Console.Write("Enter Module Description: ");
+                        string modDesc = Console.ReadLine() ?? "Description to be updated";
+                        Console.Write("Enter Estimated Duration (Hours): ");
+                        int.TryParse(Console.ReadLine(), out int modHours);
+
+                        var newModule = new CourseModules
+                        {
+                            CourseID = course.CourseId,
+                            Title = modTitle,
+                            Description = modDesc,
+                            DurationHours = modHours,
+                            OrderIndex = course.Modules.Count + 1
+                        };
+
+                        db.CourseModules.Add(newModule);
+                        db.SaveChanges();
+
+                        // Keep local state synced for the looping display
+                        course.Modules.Add(newModule);
+                        Console.WriteLine($"\n✓ Module '{modTitle}' successfully added!");
+                        System.Threading.Thread.Sleep(1200);
+                        break;
+
+                    case "2":
+                        if (!course.Modules.Any())
+                        {
+                            Console.WriteLine("\n❌ Cannot add a lesson. Please create a module first!");
+                            System.Threading.Thread.Sleep(1500);
+                            break;
+                        }
+
+                        ConsoleUiHelper.DrawHeader("Add Lesson to Module");
+                        Console.Write("Enter the Module ID to add this lesson to: ");
+                        if (!int.TryParse(Console.ReadLine(), out int targetedModuleId))
+                        {
+                            Console.WriteLine("Invalid Module ID.");
+                            System.Threading.Thread.Sleep(1200);
+                            break;
+                        }
+
+                        var parentModule = course.Modules.FirstOrDefault(m => m.ModuleID == targetedModuleId);
+                        if (parentModule == null)
+                        {
+                            Console.WriteLine("Module ID does not belong to this course.");
+                            System.Threading.Thread.Sleep(1200);
+                            break;
+                        }
+
+                        Console.Write("Enter Lesson Title: ");
+                        string lesTitle = Console.ReadLine() ?? "Untitled Lesson";
+                        Console.Write("Enter Lesson Duration (Hours): ");
+                        int.TryParse(Console.ReadLine(), out int lesHours);
+
+                        var newLesson = new Lessons
+                        {
+                            ModuleId = targetedModuleId,
+                            Title = lesTitle,
+                            DurationHours = lesHours,
+                            OrderIndex = parentModule.Lessons.Count + 1
+                        };
+
+                        db.Lessons.Add(newLesson);
+                        db.SaveChanges();
+
+                        // Keep local state synced
+                        parentModule.Lessons.Add(newLesson);
+                        Console.WriteLine($"\n✓ Lesson '{lesTitle}' successfully added!");
+                        System.Threading.Thread.Sleep(1200);
+                        break;
+
+                    case "3":
+                        editing = false;
+                        break;
+
+                    default:
+                        Console.WriteLine("Invalid option.");
+                        System.Threading.Thread.Sleep(1000);
+                        break;
+                }
+            }
+        }
     }
 }

@@ -30,7 +30,7 @@ namespace SmartLearnLMS.Services
             }
 
             var existing = db.Enrollment.FirstOrDefault(e => e.StudentId == studentId && e.CourseId == courseId
-                                                            && !e.Status.Equals("Dropped", StringComparison.OrdinalIgnoreCase));
+                                                            && e.Status != "Dropped");
             if (existing != null)
             {
                 Console.WriteLine("Student is already enrolled in this course.");
@@ -66,7 +66,7 @@ namespace SmartLearnLMS.Services
             using var db = new SmartLmsDbContext();
 
             var enrollment = db.Enrollment.FirstOrDefault(e => e.StudentId == studentId && e.CourseId == courseId
-                                                            && !e.Status.Equals("Dropped", StringComparison.OrdinalIgnoreCase));
+                                                            && e.Status != "Dropped");
             if (enrollment == null)
             {
                 Console.WriteLine("Enrollment not found or already dropped.");
@@ -199,7 +199,7 @@ namespace SmartLearnLMS.Services
 
             using var db = new SmartLmsDbContext();
             var enrollment = db.Enrollment.FirstOrDefault(e => e.StudentId == studentId && e.CourseId == courseId
-                                                            && !e.Status.Equals("Dropped", StringComparison.OrdinalIgnoreCase));
+                                                            && e.Status != "Dropped");
             if (enrollment == null)
             {
                 Console.WriteLine("You are not enrolled in that course.");
@@ -218,7 +218,7 @@ namespace SmartLearnLMS.Services
 
                 db.SaveChanges();
 
-                var studentEnrollments = db.Enrollment.Where(e => e.StudentId == studentId && !e.Status.Equals("Dropped", StringComparison.OrdinalIgnoreCase)).ToList();
+                var studentEnrollments = db.Enrollment.Where(e => e.StudentId == studentId && e.Status != "Dropped");
                 double average = studentEnrollments.Any() ? studentEnrollments.Average(e => e.ProgressPercent) : 0.0;
 
                 var student = db.Users.OfType<Student>().FirstOrDefault(s => s.Id == studentId);

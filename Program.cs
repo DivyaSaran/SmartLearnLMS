@@ -17,26 +17,17 @@ namespace SmartLearnLMS
 {
     class SmartLearn
     {
-
-        private string connectStringADO = @"Server=localhost\SQLEXPRESS; 
-                                       Database=SmartLearnADO; Trusted_Connection=True;";
         public static void Main(string[] args)
         {
-
-            MainMenu.displayMainMenu();
+            // Triggers user menu processing loop execution engine.
             MainMenu.userChoice();
-
-
-            var smartLearnAdo = new SmartLmsAdoNet();
-            smartLearnAdo.getStudentsFromDB();
-            smartLearnAdo.addStudenttoAdoDatabase("Mikhael","Mikhael@gmail.com","Mikhael_9","Student");
-
         }
     }
-
-
-
 }
+
+
+
+
 
 
 
